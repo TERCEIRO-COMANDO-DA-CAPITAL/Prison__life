@@ -1,0 +1,73 @@
+local Workspace = game:GetService("Workspace")
+local Players = game:GetService("Players")
+
+local redzlib = loadstring(game:HttpGet("https://raw.githubusercontent.com/SrDark222/Mafia-hub-v1/refs/heads/main/mafia%20hub.lua"))()
+
+-- Criação da janela principal
+local Window = redzlib:MakeWindow({
+    Title = "MAFIA HUB - Prison Life",
+    SubTitle = "by menor DK",
+    SaveFolder = "tcc_hub.lua"
+})
+
+Window:AddMinimizeButton({
+    Button = {
+        Image = "rbxassetid://100971981026789",
+        BackgroundTransparency = 0
+    },
+    Corner = {
+        CornerRadius = UDim.new(0.4, 1)
+    }
+})
+local ArmasTab = Window:MakeTab({"armas", "tool"})
+local ArmasSection = ArmasTab:AddSection({"Kit de Armas"})
+local Paragraph = ArmasTab:AddParagraph({"Aviso", "puxando arma legit de quualquer lugar do mapa\n[ + ] bypass ."})
+local Armas = {
+    ["Fuzil"] = {id = 1, name = "AK-47"},
+    ["Pistola"] = {id = 2, name = "M9"},
+    ["Doze"] = {id = 3, name = "Remington 870"}
+}
+local M9 = Workspace:GetChildren()[188].TouchGiver.TouchInterest
+local Remington = Workspace:GetChildren()[203].TouchGiver.TouchInterest
+local AK47 = Workspace:GetChildren()[205].TouchGiver.TouchInterest
+if not Players.LocalPlayer.Character then
+    Players.LocalPlayer.CharacterAdded:Wait() end
+local RootPart = Players.LocalPlayer.Character.HumanoidRootPart
+local function TouchInterest(root, touchInterest, toggle)
+    if firetouchinterest then
+        firetouchinterest(root, touchInterest.Parent, toggle)
+    else
+        warn("Seu exploit não suporta firetouchinterest!") end end
+local function PegarArma(numero)
+    local interest
+    if numero == 1 then
+        interest = AK47
+    elseif numero == 2 then
+        interest = M9
+    elseif numero == 3 then
+        interest = Remington
+    end
+    if interest then
+        TouchInterest(RootPart, interest, 0)
+        wait(0.1)
+        TouchInterest(RootPart, interest, 1)
+    else
+        warn("Arma não encontrada para o número: " .. numero)
+    end
+end
+local selectedArma = "Fuzil"
+local Dropdown = ArmasTab:AddDropdown({
+    Name = "Selecionar Arma",
+    Options = {"Fuzil", "Pistola", "Doze"},
+    Default = "Fuzil",
+    Callback = function(value)
+        selectedArma = value
+    end
+})
+ArmasTab:AddButton({"pegar arma", function()
+    if Armas[selectedArma] then
+        PegarArma(Armas[selectedArma].id)
+    else
+        warn("Nenhuma arma selecionada!")
+    end
+}})
